@@ -56,7 +56,7 @@ final class ServiceProvider extends AddonServiceProvider
             $item->section('Tools');
             $item->route('clay.index');
             $item->can('configure clay');
-            $item->icon('layers');
+            $item->icon('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M17.58 6.6a7.5 7.5 0 1 0 0 10.8" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>');
         });
     }
 }

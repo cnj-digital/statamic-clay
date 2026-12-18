@@ -114,9 +114,13 @@ it('handles CP settings, manual pairing, secret rotation, disconnect, 1-click co
     (new ClayServiceProvider($this->app))->bootAddon();
     $navTree = Nav::build(false);
     $toolsSection = $navTree->firstWhere('display', 'Tools');
+    $clayItem = is_array($toolsSection)
+        ? $toolsSection['items']->first(static fn (mixed $item): bool => is_object($item) && method_exists($item, 'display') && $item->display() === 'Clay')
+        : null;
     expect($navTree)->toBeInstanceOf(Collection::class)
-        ->and($toolsSection)->toBeArray()
-        ->and($toolsSection['items']->contains(static fn (mixed $item): bool => is_object($item) && method_exists($item, 'display') && $item->display() === 'Clay'))->toBeTrue();
+        ->and($clayItem)->not->toBeNull()
+        ->and($clayItem->svg())->toContain('<svg')
+        ->and($clayItem->svg())->toContain('M17.58 6.6');
 
     $this->actingAs($super)
         ->get(cp_route('clay.index'))
