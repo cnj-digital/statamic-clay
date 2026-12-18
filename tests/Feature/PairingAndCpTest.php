@@ -121,7 +121,9 @@ it('handles CP settings, manual pairing, secret rotation, disconnect, 1-click co
     $this->actingAs($super)
         ->get(cp_route('clay.index'))
         ->assertOk()
-        ->assertSee('Clay Integration');
+        ->assertSee('Clay Integration')
+        ->assertSee('clay-cp-styles', false)
+        ->assertSee('clay-grad-settings', false);
 
     // CP settings update
     $this->actingAs($super)
@@ -205,7 +207,9 @@ it('handles CP settings, manual pairing, secret rotation, disconnect, 1-click co
             'return_url' => 'https://clay.example.test/projects/1?tab=settings',
         ]))
         ->assertOk()
-        ->assertSee('Connect this site to Clay?');
+        ->assertSee('Connect this site to Clay?')
+        ->assertSee('clay-cp-styles', false)
+        ->assertSee('clay-grad-connect', false);
 
     $this->actingAs($super)
         ->post(cp_route('clay.connect.store'), [
