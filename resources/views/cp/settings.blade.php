@@ -62,7 +62,7 @@
 
                 @if ($connected)
                     <div class="clay-meta-grid">
-                        <div class="clay-meta-item">
+                        <div class="clay-meta-item {{ ! $clayUrl && ! $projectName && ! $connectedAt ? 'clay-meta-item--full' : '' }}">
                             <div class="clay-meta-label">Site URL</div>
                             <div class="clay-meta-value clay-meta-value--mono" title="{{ $siteUrl }}">{{ $siteUrl }}</div>
                         </div>

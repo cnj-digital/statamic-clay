@@ -17,10 +17,15 @@ final class ClayConnectController extends Controller
 {
     public function show(Request $request, ConnectionStore $store, PairingClient $client, ViewFactory $views): View|RedirectResponse
     {
-        $clayUrl = is_string($request->query('clay_url')) ? mb_rtrim(mb_trim($request->query('clay_url')), '/') : '';
-        $token = is_string($request->query('token')) ? mb_trim($request->query('token')) : '';
-        $projectName = is_string($request->query('project')) ? mb_trim($request->query('project')) : '';
-        $returnUrl = is_string($request->query('return_url')) ? mb_trim($request->query('return_url')) : null;
+        $rawClayUrl = $request->query('clay_url') ?? $request->old('clay_url');
+        $rawToken = $request->query('token') ?? $request->old('token');
+        $rawProject = $request->query('project') ?? $request->old('project_name');
+        $rawReturnUrl = $request->query('return_url') ?? $request->old('return_url');
+
+        $clayUrl = is_string($rawClayUrl) ? mb_rtrim(mb_trim($rawClayUrl), '/') : '';
+        $token = is_string($rawToken) ? mb_trim($rawToken) : '';
+        $projectName = is_string($rawProject) ? mb_trim($rawProject) : '';
+        $returnUrl = is_string($rawReturnUrl) ? mb_trim($rawReturnUrl) : null;
 
         if ($clayUrl === '' || $token === '' || (! str_starts_with($clayUrl, 'http://') && ! str_starts_with($clayUrl, 'https://'))) {
             return to_route('statamic.cp.clay.index')
@@ -71,7 +76,12 @@ final class ClayConnectController extends Controller
                 'apply_mode' => $applyMode,
             ]);
         } catch (Throwable $throwable) {
-            return back()
+            return to_route('statamic.cp.clay.connect.show', array_filter([
+                'clay_url' => $clayUrl,
+                'token' => $token,
+                'project' => $projectName !== '' ? $projectName : null,
+                'return_url' => $returnUrl !== '' ? $returnUrl : null,
+            ]))
                 ->withInput()
                 ->withErrors(['pairing' => $throwable->getMessage()]);
         }
