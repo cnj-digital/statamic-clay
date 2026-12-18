@@ -1,0 +1,18 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+
+parameters:
+
+    paths:
+        - src
+        - config
+        - routes
+
+    configDirectories:
+        - config
+
+    level: 10
+
+    tmpDir: tmp/phpstan

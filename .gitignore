@@ -1,0 +1,5 @@
+/vendor/
+/tmp/
+/.phpunit.result.cache
+composer.lock
+.DS_Store
